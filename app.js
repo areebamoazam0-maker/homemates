@@ -73,9 +73,9 @@ function renderNav(active) {
   if (!state.user) {
     nav.innerHTML = a('/flats', 'Flatshares', 'flats') + a('/login?role=landlord', 'Landlords', 'll', 'hide-sm') + `<a href="#/login" class="btn btn-main">Log in</a>`;
   } else if (isLandlord()) {
-    nav.innerHTML = a('/landlord', 'My listings', 'landlord') + a('/flats', 'Flatshares', 'flats', 'hide-sm') + `<a href="#/logout">Log out</a>`;
+    nav.innerHTML = a('/landlord', 'My listings', 'landlord') + a('/flats', 'Flatshares', 'flats', 'hide-sm') + `<a href="#/logout" class="hide-sm">Log out</a>`;
   } else {
-    nav.innerHTML = a('/flats', 'Flatshares', 'flats') + a('/me', 'My applications', 'me') + a('/quiz', 'My quiz', 'quiz', 'hide-sm') + `<a href="#/logout">Log out</a>`;
+    nav.innerHTML = a('/flats', 'Flatshares', 'flats') + a('/me', 'Applications', 'me') + a('/quiz', 'My quiz', 'quiz', 'hide-sm') + `<a href="#/logout" class="hide-sm">Log out</a>`;
   }
 }
 
@@ -422,7 +422,7 @@ async function pageMe() {
         <div class="muted">${a.listings ? esc(a.listings.district + ', ' + a.listings.city) + ' · ' : ''}Sent ${fmtDate(a.created_at.slice(0, 10))}${a.score != null ? ` · ${a.score}% match` : ''}</div></div>
         <span class="tag ${a.status === 'accepted' ? 'tag-ok' : a.status === 'declined' ? 'tag-bad' : ''}">${esc(a.status)}</span></div>`).join('')
       : `<div class="empty"><p>No applications yet.</p><a class="btn btn-main" href="#/flats">Browse rooms</a></div>`}</div>
-    <p class="muted" style="margin-top:16px">Signed in as ${esc(state.profile?.first_name)}. <a href="#/quiz">Update my quiz answers</a></p>`;
+    <p class="muted" style="margin-top:16px">Signed in as ${esc(state.profile?.first_name)}. <a href="#/quiz">Update my quiz answers</a> · <a href="#/logout">Log out</a></p>`;
 }
 
 function switchRolePrompt(to) {
@@ -450,7 +450,7 @@ async function pageLandlord() {
   if (app !== view()) return;
   const pending = (apps || []).filter((a) => a.status === 'sent').length;
   app.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="margin:0">Hi ${esc(state.profile.first_name)}</h1><a class="btn btn-main" href="#/landlord/new">+ New listing</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="margin:0">Hi ${esc(state.profile.first_name)}</h1><div class="actions"><a class="btn btn-main" href="#/landlord/new">+ New listing</a><a class="btn btn-ghost" href="#/logout">Log out</a></div></div>
     <section style="margin-top:24px"><h2>Applications ${pending ? `<span class="tag">${pending} new</span>` : ''}</h2>
       <div class="card">${(apps || []).length ? apps.map((a) => `
         <div class="app-row"><div><b>${esc(a.first_name)}</b> <span class="pct" style="color:${bandColor(a.score ?? 0)}">${a.score ?? '?'}% match</span>
