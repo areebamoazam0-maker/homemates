@@ -47,15 +47,18 @@ function friendly(err) {
 // ---------- session state ----------
 const state = { user: null, profile: null, lifestyle: null };
 async function loadMe() {
+  // Load everything first, then switch state in one step so no page sees a half-loaded user.
   const { data: { session } } = await sb.auth.getSession();
-  state.user = session?.user || null;
-  state.profile = null; state.lifestyle = null;
-  if (!state.user) return;
-  const [p, l] = await Promise.all([
-    sb.from('profiles').select('*').eq('id', state.user.id).maybeSingle(),
-    sb.from('lifestyle').select('*').eq('user_id', state.user.id).maybeSingle(),
-  ]);
-  state.profile = p.data; state.lifestyle = l.data;
+  const user = session?.user || null;
+  let profile = null, lifestyle = null;
+  if (user) {
+    const [p, l] = await Promise.all([
+      sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
+      sb.from('lifestyle').select('*').eq('user_id', user.id).maybeSingle(),
+    ]);
+    profile = p.data; lifestyle = l.data;
+  }
+  Object.assign(state, { user, profile, lifestyle });
 }
 const isLandlord = () => state.profile?.role === 'landlord';
 const isTenant = () => state.profile?.role === 'tenant';
@@ -215,6 +218,7 @@ async function pageProfile() {
 async function pageQuiz() {
   renderNav('quiz');
   if (!state.user) return go('/login?role=tenant&mode=signup');
+  if (!state.profile) return go('/profile');
   if (isLandlord()) return switchRolePrompt('tenant');
   const L = state.lifestyle || {};
   const steps = [
@@ -391,6 +395,7 @@ function drawApply(box, l, applied) {
 async function pageMe() {
   renderNav('me');
   if (!state.user) return go('/login');
+  if (!state.profile) return go('/profile');
   if (isLandlord()) return go('/landlord');
   const { data, error } = await sb.from('applications').select('id,status,score,created_at,listing_id,listings(title,city,district)').eq('tenant_id', state.user.id).order('created_at', { ascending: false });
   app.innerHTML = `<h1>My applications</h1>
@@ -416,6 +421,7 @@ function switchRolePrompt(to) {
 async function pageLandlord() {
   renderNav('landlord');
   if (!state.user) return go('/login?role=landlord');
+  if (!state.profile) return go('/profile');
   if (!isLandlord()) return switchRolePrompt('landlord');
   const [{ data: ls }, { data: apps }] = await Promise.all([
     sb.from('listings').select('*').eq('landlord_id', state.user.id).order('created_at', { ascending: false }),
@@ -465,6 +471,7 @@ function mateFields(n) {
 async function pageNewListing() {
   renderNav('landlord');
   if (!state.user) return go('/login?role=landlord');
+  if (!state.profile) return go('/profile');
   if (!isLandlord()) return switchRolePrompt('landlord');
   let mates = [0];
   app.innerHTML = `<div class="narrow" style="max-width:720px"><p><a href="#/landlord">← My listings</a></p><h1>New listing</h1><div id="err"></div>
