@@ -95,7 +95,7 @@ async function pageLanding() {
   <section class="hero">
     <div>
       <span class="eyebrow"><i></i>Starting in Cergy for ESSEC students · Paris next</span>
-      <h1>Find the flat.<br>Meet the flatmates.</h1>
+      <h1>Find the flat.<br>Meet the <em>flatmates.</em></h1>
       <p class="slogan">Match. Choose. Belong.</p>
       <p class="lead">On Homemates every room shows who already lives there, and how well you would get along with them. Answer 8 quick questions, then apply only where you fit.</p>
       <div class="cta">
@@ -289,6 +289,7 @@ async function pageFlats(q) {
   const counts = Object.fromEntries((cs.data || []).map((r) => [r.listing_id, r.n]));
   const scores = Object.fromEntries((sc?.data || []).map((r) => [r.listing_id, r.score]));
   let rows = ls.data.filter((l) => !max || (l.rent + l.charges) <= +max);
+  rows.sort((a, b) => (a.city === 'Cergy' ? 0 : 1) - (b.city === 'Cergy' ? 0 : 1));
   if (canScore) rows.sort((a, b) => (scores[b.id] ?? -1) - (scores[a.id] ?? -1));
   const banner = !state.user
     ? `<div class="card" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;background:var(--pale-2);border-color:var(--pale)"><div><b>See who you'd get along with.</b><div class="muted">Create a free profile to see your match score on every room.</div></div><a class="btn btn-main btn-small" href="#/login?role=tenant&mode=signup">Get my matches</a></div>`
