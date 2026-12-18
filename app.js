@@ -89,8 +89,8 @@ function listingCard(l, score, count, locked) {
 // ---------- pages ----------
 async function pageLanding() {
   renderNav('home');
-  const { data: ls } = await sb.from('listings').select('*').eq('status', 'open').order('created_at', { ascending: false }).limit(1);
-  const sample = ls?.[0] || { id: 'x', title: 'Bright 3-bed flat near ESSEC', district: 'Grand Centre', city: 'Cergy', rent: 480, charges: 60, rooms_free: 1 };
+  // Fixed example so the preview always tells the same story (overall 79% = 0.6 x avg(92,74) + 0.4 x 74).
+  const sample = { id: 'x', title: 'Bright room in a 3-bed flat near ESSEC', district: 'Grand Centre', city: 'Cergy', rent: 470, charges: 50, rooms_free: 1, photo_url: PHOTOS[0] };
   app.innerHTML = `
   <section class="hero">
     <div>
@@ -105,7 +105,7 @@ async function pageLanding() {
       <p class="hint">Free for tenants and landlords during the pilot. For 18 to 35 year olds.</p>
     </div>
     <div class="preview" aria-label="Example listing">
-      ${listingCard(sample, 86, 2, false).replace('href="#/flat/x"', 'href="#/flats"')}
+      ${listingCard(sample, 79, 2, false).replace('href="#/flat/x"', 'href="#/flats"')}
       <div class="card" style="margin-top:12px">
         <div class="mate" style="border:0;padding:0 0 10px"><div class="av">I</div><div><b>Inès, 22</b><div class="why">Same tidiness · Both early birds</div></div><span class="pct" style="color:var(--ok)">92%</span></div>
         <div class="mate" style="padding-bottom:0"><div class="av">T</div><div><b>Tom, 24</b><div class="why">Similar tidiness · Different rhythm</div></div><span class="pct" style="color:var(--warn)">74%</span></div>
