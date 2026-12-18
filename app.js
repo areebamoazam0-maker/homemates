@@ -200,6 +200,8 @@ function afterLogin() {
 async function pageProfile() {
   // Signed in but no profile row (rare): ask for first name and role.
   renderNav('');
+  if (!state.user) return go('/login');
+  if (state.profile) return afterLogin();
   app.innerHTML = `<div class="narrow card"><h2>One last thing</h2><form id="f">
     <div class="field"><label for="fn">First name</label><input id="fn" name="first_name" required maxlength="40"></div>
     <div class="field"><label>I am</label><div class="choices">
