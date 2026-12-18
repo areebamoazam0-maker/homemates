@@ -1,0 +1,21 @@
+Homemates security test, 2026-12-18T14:18:06.215Z
+
+PASS  anonymous cannot read profiles  (42501)
+PASS  anonymous cannot read lifestyle  (42501)
+PASS  anonymous cannot read flatmates  (42501)
+PASS  anonymous cannot read applications  (42501)
+PASS  anonymous can read open listings only  (6 rows)
+PASS  anonymous cannot call listing_scores  (42501)
+PASS  anonymous cannot call my_scores  (42501)
+PASS  anonymous cannot call landlord_applications  (42501)
+PASS  anonymous cannot create a listing  (42501)
+PASS  tenant cannot read raw flatmate rows  (0 rows)
+PASS  tenant only sees own profile  (1 rows)
+PASS  tenant can apply
+PASS  score and status are set by the database, not the browser  (score 84, status sent)
+PASS  tenant cannot accept own application  (0 rows)
+PASS  tenant gets scores and summary for a listing  (1 flatmates, overall 84%)
+PASS  tenant sees no landlord inbox
+PASS  landlord sees the application  (1 applications)
+PASS  landlord inbox has no age or gender
+PASS  landlord cannot read tenant quiz answers directly  (0 rows)
