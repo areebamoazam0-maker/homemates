@@ -468,12 +468,13 @@ async function pageLandlord() {
     b.disabled = true;
     const { error } = await sb.from('applications').update({ status: b.dataset.dec }).eq('id', b.dataset.id);
     if (error) { toast(friendly(error)); b.disabled = false; return; }
-    toast(b.dataset.dec === 'accepted' ? 'Applicant accepted' : 'Applicant declined'); pageLandlord();
+    toast(b.dataset.dec === 'accepted' ? 'Applicant accepted' : 'Applicant declined');
+    if (app === view() && state.user) pageLandlord();
   });
   app.querySelectorAll('[data-toggle]').forEach((b) => b.onclick = async () => {
     const { error } = await sb.from('listings').update({ status: b.dataset.st === 'open' ? 'filled' : 'open' }).eq('id', b.dataset.toggle);
     if (error) return toast(friendly(error));
-    pageLandlord();
+    if (app === view() && state.user) pageLandlord();
   });
 }
 
