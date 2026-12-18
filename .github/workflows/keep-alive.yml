@@ -1,0 +1,16 @@
+# Supabase pauses free projects after a week without activity.
+# This reads the public listings every 2 days so the live link stays up until grades are published.
+name: Keep database awake
+on:
+  schedule:
+    - cron: "17 6 */2 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read open listings
+        run: |
+          curl -sf "https://ubecsvarlrtgkamwapgq.supabase.co/rest/v1/listings?select=id&limit=1" \
+            -H "apikey: sb_publishable_vQjboglcBX3olswzyDyPwQ_JqiQ5g96" > /dev/null
+          echo "Database is awake"
