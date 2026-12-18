@@ -1,0 +1,21 @@
+PASS  [desktop] landing loads
+PASS  [desktop] visitor sees 6 listings, scores locked
+PASS  [desktop] sign up goes straight to quiz
+PASS  [desktop] quiz saved, listings filtered to Cergy and sorted, best match 84% 'Calm room in a 2-bed flat, Saint-Christophe'
+PASS  [desktop] listing shows overall match and per-flatmate reasons
+PASS  [desktop] apply works, confirmation shown
+PASS  [desktop] application listed in My applications
+PASS  [desktop] landlord sees application without age/gender and accepts it
+PASS  [desktop] tenant sees 'accepted'
+PASS  [desktop] landlord can publish a listing with a flatmate
+PASS  [desktop] no JavaScript errors
+PASS  [phone] landing loads
+PASS  [phone] visitor sees 7 listings, scores locked
+PASS  [phone] sign up goes straight to quiz
+PASS  [phone] quiz saved, listings filtered to Cergy and sorted, best match 84% 'Test room, form check'
+PASS  [phone] listing shows overall match and per-flatmate reasons
+PASS  [phone] apply works, confirmation shown
+PASS  [phone] application listed in My applications
+PASS  [phone] landlord sees application without age/gender and accepts it
+PASS  [phone] tenant sees 'accepted'
+PASS  [phone] no JavaScript errors
