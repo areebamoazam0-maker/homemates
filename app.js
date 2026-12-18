@@ -2,7 +2,12 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const cfg = window.HM_CONFIG || {};
 const sb = createClient(cfg.url, cfg.key, { auth: { persistSession: true, autoRefreshToken: true } });
-const app = document.getElementById('app');
+const root = document.getElementById('app');
+// Each route gets its own container, so a slow page that finishes late draws into a detached
+// element instead of over the page the user has moved on to.
+let current = document.createElement('div');
+root.replaceChildren(current);
+const view = () => current;
 const nav = document.getElementById('nav');
 
 // ---------- helpers ----------
@@ -91,6 +96,7 @@ function listingCard(l, score, count, locked) {
 
 // ---------- pages ----------
 async function pageLanding() {
+  const app = view();
   renderNav('home');
   // Fixed example so the preview always tells the same story (overall 79% = 0.6 x avg(92,74) + 0.4 x 74).
   const sample = { id: 'x', title: 'Bright room in a 3-bed flat near ESSEC', district: 'Grand Centre', city: 'Cergy', rent: 470, charges: 50, rooms_free: 1, photo_url: PHOTOS[0] };
@@ -134,6 +140,7 @@ async function pageLanding() {
 }
 
 async function pageLogin(q) {
+  const app = view();
   renderNav('login');
   if (state.user) return afterLogin();
   let mode = q.get('mode') === 'signup' ? 'signup' : 'login';
@@ -198,6 +205,7 @@ function afterLogin() {
 }
 
 async function pageProfile() {
+  const app = view();
   // Signed in but no profile row (rare): ask for first name and role.
   renderNav('');
   if (!state.user) return go('/login');
@@ -218,6 +226,7 @@ async function pageProfile() {
 }
 
 async function pageQuiz() {
+  const app = view();
   renderNav('quiz');
   if (!state.user) return go('/login?role=tenant&mode=signup');
   if (!state.profile) return go('/profile');
@@ -281,6 +290,7 @@ async function pageQuiz() {
 }
 
 async function pageFlats(q) {
+  const app = view();
   renderNav('flats');
   app.innerHTML = '<h1>Flatshares</h1><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   const city = q.get('city') || '';
@@ -291,6 +301,7 @@ async function pageFlats(q) {
   const canScore = isTenant() && state.lifestyle;
   if (canScore) reqs.push(sb.rpc('my_scores'));
   const [ls, cs, sc] = await Promise.all(reqs);
+  if (app !== view()) return;
   if (ls.error) { app.innerHTML = `<div class="err">Could not load listings: ${esc(ls.error.message)}</div>`; return; }
   const counts = Object.fromEntries((cs.data || []).map((r) => [r.listing_id, r.n]));
   const scores = Object.fromEntries((sc?.data || []).map((r) => [r.listing_id, r.score]));
@@ -328,9 +339,11 @@ function whyText(me, m) {
 }
 
 async function pageFlat(id) {
+  const app = view();
   renderNav('flats');
   app.innerHTML = '<div class="skel"></div>';
   const { data: l, error } = await sb.from('listings').select('*').eq('id', id).maybeSingle();
+  if (app !== view()) return;
   if (error || !l) { app.innerHTML = `<div class="card empty"><h3>This room is no longer available</h3><a class="btn btn-ghost" href="#/flats">Back to flatshares</a></div>`; return; }
   const total = l.rent + l.charges;
   let compat = '';
@@ -345,6 +358,7 @@ async function pageFlat(id) {
       sb.from('applications').select('id,status').eq('listing_id', id).eq('tenant_id', state.user.id).maybeSingle(),
     ]);
     applied = app0;
+    if (app !== view()) return;
     const overall = mates?.[0]?.overall;
     compat = `<div class="card">
       ${overall != null ? `<div class="big"><div class="ring" style="--p:${overall};--c:${bandColor(overall)}"><b>${overall}%</b></div><div><h3 style="margin:0">Your match with this flat</h3><p class="muted" style="margin:4px 0 0">Based on tidiness, daily rhythm, guests and smoking. Never on age, gender or origin.</p></div></div>` : `<h3>No flatmates listed yet</h3><p class="muted">The landlord has not added the current flatmates, so there is no score.</p>`}
@@ -395,11 +409,13 @@ function drawApply(box, l, applied) {
 }
 
 async function pageMe() {
+  const app = view();
   renderNav('me');
   if (!state.user) return go('/login');
   if (!state.profile) return go('/profile');
   if (isLandlord()) return go('/landlord');
   const { data, error } = await sb.from('applications').select('id,status,score,created_at,listing_id,listings(title,city,district)').eq('tenant_id', state.user.id).order('created_at', { ascending: false });
+  if (app !== view()) return;
   app.innerHTML = `<h1>My applications</h1>
     <div class="card">${error ? `<div class="err">${esc(error.message)}</div>` : data.length ? data.map((a) => `
       <div class="app-row"><div><b>${a.listings ? `<a href="#/flat/${esc(a.listing_id)}">${esc(a.listings.title)}</a>` : 'Room no longer listed'}</b>
@@ -410,6 +426,7 @@ async function pageMe() {
 }
 
 function switchRolePrompt(to) {
+  const app = view();
   app.innerHTML = `<div class="narrow card"><h2>${to === 'tenant' ? 'Looking for a room too?' : 'Have a room to fill?'}</h2>
     <p class="muted">Your account is set up as a ${esc(state.profile.role)}. You can switch at any time.</p>
     <button class="btn btn-main" id="sw">Switch to ${to === 'tenant' ? 'tenant' : 'landlord'} space</button></div>`;
@@ -421,6 +438,7 @@ function switchRolePrompt(to) {
 }
 
 async function pageLandlord() {
+  const app = view();
   renderNav('landlord');
   if (!state.user) return go('/login?role=landlord');
   if (!state.profile) return go('/profile');
@@ -429,6 +447,7 @@ async function pageLandlord() {
     sb.from('listings').select('*').eq('landlord_id', state.user.id).order('created_at', { ascending: false }),
     sb.rpc('landlord_applications'),
   ]);
+  if (app !== view()) return;
   const pending = (apps || []).filter((a) => a.status === 'sent').length;
   app.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 style="margin:0">Hi ${esc(state.profile.first_name)}</h1><a class="btn btn-main" href="#/landlord/new">+ New listing</a></div>
@@ -471,6 +490,7 @@ function mateFields(n) {
 }
 
 async function pageNewListing() {
+  const app = view();
   renderNav('landlord');
   if (!state.user) return go('/login?role=landlord');
   if (!state.profile) return go('/profile');
@@ -537,6 +557,9 @@ async function pageNewListing() {
 // ---------- router ----------
 async function route() {
   const { parts, q } = parseHash();
+  current = document.createElement('div');
+  root.replaceChildren(current);
+  const app = current;
   window.scrollTo(0, 0);
   try {
     if (parts[0] === 'logout') { await sb.auth.signOut(); await loadMe(); toast('Logged out'); return go('/'); }
@@ -558,7 +581,7 @@ async function route() {
 }
 
 if (!cfg.url || !cfg.key || cfg.url.includes('YOUR')) {
-  app.innerHTML = '<div class="card err">Homemates is not connected to its database yet (config.js).</div>';
+  root.innerHTML = '<div class="card err">Homemates is not connected to its database yet (config.js).</div>';
 } else {
   await loadMe();
   window.addEventListener('hashchange', route);
