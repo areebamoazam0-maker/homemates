@@ -2,29 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homemates · Find the flat. Meet the flatmates.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ApartMates · Find the flat. Meet the flatmates.</title>
 <meta name="description" content="Flatshares in France where you see the room and the people already living there, with your compatibility before you apply.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 3 14v15h26V14z' fill='%23C2410C'/%3E%3Crect x='13' y='18' width='6' height='11' rx='3' fill='%23F7C9A6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FCFAF4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3Cpath d='M16 7 7 14.5V25h18V14.5z' fill='%23FCFAF4'/%3E%3Crect x='13.5' y='18' width='5' height='7' rx='2.5' fill='%23F26A2B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#app">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a href="#/" class="logo" aria-label="Homemates home">homemates<b>.</b></a>
-    <nav id="nav" class="nav"></nav>
+    <a href="#/" class="logo" aria-label="ApartMates home">apart<span>mates</span><b>.</b></a>
+    <nav id="nav" class="nav" aria-label="Main"></nav>
   </div>
 </header>
 <main id="app" class="wrap" tabindex="-1"></main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© 2026 Homemates · Cergy, France</span>
-    <span>Your quiz answers stay private. We never match on gender, origin or religion.</span>
+    <div>
+      <a href="#/" class="logo logo-sm">apart<span>mates</span><b>.</b></a>
+      <p>Find the flat. Meet the flatmates.<br>Starting in Cergy, January 2027.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#/flats">Browse rooms</a>
+      <a href="#/login?role=landlord&mode=signup">List a room</a>
+      <a href="#/login">Log in</a>
+    </div>
+    <p class="foot-note">Your quiz answers stay private. We never match on age, gender, origin or religion. © 2026 ApartMates</p>
   </div>
 </footer>
+<nav id="tabbar" class="tabbar" aria-label="Quick menu"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
 <script type="module" src="app.js"></script>

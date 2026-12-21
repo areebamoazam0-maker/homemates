@@ -1,10 +1,10 @@
-# Homemates
+# ApartMates
 
 **Find the flat. Meet the flatmates.** Match. Choose. Belong.
 
-Homemates is a flatshare platform in France where every room shows who already lives there, and how well you would get along with them before you apply. First pilot: ESSEC students in Cergy, January 2027. Paris next.
+ApartMates (formerly ApartMates) is a flatshare platform in France where every room shows who already lives there, and how well you would get along with them before you apply. First pilot: ESSEC students in Cergy, January 2027. Paris next.
 
-Live: https://areebamoazam0-maker.github.io/homemates/
+Live: https://areebamoazam0-maker.github.io/homemates/ (the address keeps the old name so existing links keep working)
 
 Built by Areeba Moazam and Marianne Sirgy (MSc Entrepreneurs, ESSEC CentraleSupélec) for the Digital Prototyping course.
 
